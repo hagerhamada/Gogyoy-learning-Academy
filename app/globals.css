@@ -24,3 +24,9 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* مثال على custom class */
+.text1 {
+  color: black;
+  -webkit-text-stroke: 0.1px white;
+}

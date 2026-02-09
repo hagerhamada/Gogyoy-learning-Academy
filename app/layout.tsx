@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import StoreProvider from "@/provider/storeProvider";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -25,9 +26,15 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased `}
       >
-        {children}
+        <StoreProvider>
+          <div className="text-black">
+            <div className="fixed inset-0 -z-10 bg-[url('/bg1.jpg')]  bg-contain bg-center" />
+
+            {children}
+          </div>
+        </StoreProvider>
       </body>
     </html>
   );
